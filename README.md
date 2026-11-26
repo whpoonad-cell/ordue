@@ -2,6 +2,14 @@
 
 一個以「今天只做好一件重要的事」為核心的專注工作台。
 
+## 線上版本
+
+**GitHub Pages：<https://whpoonad-cell.github.io/ordue/>**
+
+- Repository：<https://github.com/whpoonad-cell/ordue>
+- 每次 push 到 `main`，GitHub Actions 會自動建置並部署。
+- 部署工作流程：`.github/workflows/deploy.yml`
+
 目前是 **local-first 前端版本**：資料儲存在瀏覽器 `localStorage`，可直接部署為靜態網站。跨裝置同步、23:59 自動寄信與關閉瀏覽器後推送，需要連接雲端服務（見 `docs/CLOUD_SETUP.md`）。
 
 ## 功能
@@ -76,7 +84,20 @@ npm run build
 
 將 `dist/` 部署到任何靜態網站。`ordue-static-dist.zip` 是目前的建置壓縮檔。
 
-若部署到靜態主機，`/api/holidays` 不會存在，系統會自動使用 CORS 代理與內建備援。
+### GitHub Pages
+
+```bash
+git push origin main
+```
+
+GitHub Actions 會自動執行：
+
+1. `npm ci`
+2. `npm run build`（`VITE_BASE_PATH=/<repo>/`）
+3. 產生 `404.html` 與 `.nojekyll`
+4. 上傳並部署到 GitHub Pages
+
+`vite.config.ts` 使用 `VITE_BASE_PATH` 支援 repository 子路徑；`BrowserRouter` 會自動使用相同的 basename。若部署在靜態主機，`/api/holidays` 不會存在，系統會自動使用 CORS 代理與內建備援。
 
 ## Cloud / 跨裝置（尚未啟用）
 
