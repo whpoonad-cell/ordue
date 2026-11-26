@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9D6C8"/>
+      <stop offset=".55" stop-color="#BCC1AE"/>
+      <stop offset="1" stop-color="#7F8B76"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ECE7DA"/>
+      <stop offset="1" stop-color="#C5BCA9"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5A6352" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#5A6352" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.1"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect x="0" y="0" width="800" height="78" fill="#F2EDE2"/>
+  <rect x="0" y="78" width="800" height="8" fill="#9E9A88" opacity=".35"/>
+  <path d="M135 148h470v680H135z" fill="url(#wall)"/>
+  <path d="M188 208h224v480H188z" fill="#66735F"/>
+  <path d="M188 208h224v480H188z" fill="none" stroke="#ECE7DA" stroke-width="18"/>
+  <path d="M424 208h126v480H424z" fill="#A2A998"/>
+  <path d="M424 208h126v480H424z" fill="none" stroke="#ECE7DA" stroke-width="18"/>
+  <circle cx="548" cy="538" r="34" fill="#D5B89D"/>
+  <path d="M112 828h520v70H112z" fill="#9D927E"/>
+  <path d="M112 898h520v16H112z" fill="#6F6758"/>
+  <path d="M180 870l40-42 42 42z" fill="#C45C26"/>
+  <path d="M218 828v42" stroke="#6F4A33" stroke-width="4"/>
+  <path d="M0 0h800v1000H0z" filter="url(#grain)" opacity=".8"/>
+  <text x="64" y="930" font-family="Georgia, serif" font-size="15" letter-spacing="6" fill="#F5F0E4" opacity=".75">MORROW STUDIO · ARCHIVE 028</text>
+</svg>

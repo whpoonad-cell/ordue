@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#7A5A43"/>
+      <stop offset=".55" stop-color="#4B3428"/>
+      <stop offset="1" stop-color="#2B1E18"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4EDDE"/>
+      <stop offset="1" stop-color="#DBCCB5"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.12"/></feComponentTransfer>
+    </filter>
+    <filter id="shadow"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="580" cy="200" r="210" fill="#D5814B" opacity=".13" filter="url(#shadow)"/>
+  <path d="M0 720c180-120 380-96 800-16v296H0z" fill="#1E1512" opacity=".25"/>
+  <g transform="rotate(-7 400 500)">
+    <rect x="126" y="222" width="550" height="610" rx="2" fill="#201611" opacity=".5" filter="url(#shadow)"/>
+    <rect x="112" y="196" width="550" height="610" rx="2" fill="url(#paper)"/>
+    <circle cx="388" cy="442" r="142" fill="none" stroke="#A95A2E" stroke-width="1.5"/>
+    <circle cx="388" cy="442" r="101" fill="#C45C26" opacity=".9"/>
+    <circle cx="388" cy="442" r="101" fill="none" stroke="#F4E6D3" stroke-width="1" opacity=".5"/>
+    <path d="M186 626h260" stroke="#6E5744" stroke-width="1.2"/>
+    <path d="M186 650h330" stroke="#6E5744" stroke-width="1.2" opacity=".5"/>
+    <path d="M186 674h210" stroke="#6E5744" stroke-width="1.2" opacity=".5"/>
+    <text x="186" y="284" font-family="Georgia, serif" font-size="17" letter-spacing="5" fill="#5A4435">ORDUE FOCUS</text>
+    <text x="186" y="748" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#7A6452">ONE THING AT A TIME · 2026</text>
+  </g>
+  <rect width="800" height="1000" filter="url(#grain)" opacity=".8"/>
+</svg>
