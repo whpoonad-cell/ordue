@@ -1,10 +1,7 @@
 import { useEffect } from 'react'
 import { useApp } from '../store/AppStore'
 import { deadlineTime, formatDeadline } from '../lib/date'
-import {
-  registerServiceWorker,
-  showDeviceNotification,
-} from '../services/deviceNotifications'
+import { showDeviceNotification } from '../services/deviceNotifications'
 
 const STORAGE_KEY = 'ordue-reminders-v1'
 
@@ -45,10 +42,6 @@ const saveState = (state: ReminderState) => {
 
 export function ReminderEngine() {
   const { data, todayKey, currentUser, addNotification } = useApp()
-
-  useEffect(() => {
-    registerServiceWorker()
-  }, [])
 
   useEffect(() => {
     if (!data.onboardingCompleted) return

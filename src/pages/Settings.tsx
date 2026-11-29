@@ -3,6 +3,7 @@ import { PageHeader, Toggle } from '../components/ui'
 import { Icon, type IconName } from '../components/Icons'
 import { SelectMenu } from '../components/Selects'
 import { ImageCropperModal } from '../components/ImageCropperModal'
+import { InstallAppCard } from '../components/InstallAppCard'
 import { useApp } from '../store/AppStore'
 import { CATEGORY_PALETTE } from '../lib/categories'
 import type { ModuleId, Role } from '../store/types'
@@ -215,6 +216,8 @@ export function SettingsPage() {
                     </div>
                     <button type="button" className="btn btn-danger btn-sm" onClick={resetWorkspace}>重設工作區</button>
                   </section>
+
+                  <InstallAppCard />
                 </div>
 
                 <aside className="brand-preview">

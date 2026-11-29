@@ -58,6 +58,25 @@
 - 上傳後在固定 4:3 框內拖曳位置、使用滑桿縮放。
 - 按下「使用這張圖片」後會輸出裁切後的圖片並儲存。
 
+## 安裝到手機
+
+ORDUE 已支援 PWA，可安裝到主畫面並以全螢幕 App 模式開啟。
+
+### Android / Chrome
+
+1. 用 Chrome 開啟 <https://whpoonad-cell.github.io/ordue/>。
+2. 點右上角三點選單。
+3. 選「安裝應用程式」或「加到主畫面」。
+4. 也可以到 Settings → 品牌與外觀 →「安裝到手機主畫面」按「安裝 ORDUE」。
+
+### iPhone / Safari
+
+1. 用 Safari 開啟同一個網址。
+2. 點分享按鈕。
+3. 選「加到主畫面」。
+
+PWA 需要的 `manifest.webmanifest`、192/512 圖示、Apple touch icon 與 Service Worker 都已包含在建置中。
+
 ## 本機執行
 
 ```bash
