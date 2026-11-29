@@ -256,6 +256,26 @@ const sendReport = async (report) => {
   return true
 }
 
+const markReportSent = async (user, reportDate) => {
+  const response = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${user.id}`, {
+    method: 'PUT',
+    headers: {
+      apikey: SERVICE_KEY,
+      Authorization: `Bearer ${SERVICE_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      user_metadata: {
+        ...(user.user_metadata || {}),
+        ordue_last_report_date: reportDate,
+      },
+    }),
+  })
+  if (!response.ok) {
+    throw new Error(`Could not mark report sent: ${response.status}`)
+  }
+}
+
 const main = async () => {
   if (!RESEND_KEY && !DRY_RUN) {
     console.log('RESEND_API_KEY is not configured; skipping delivery.')
@@ -279,11 +299,19 @@ const main = async () => {
       skipped += 1
       continue
     }
+    if (!DRY_RUN && user.user_metadata?.ordue_last_report_date === reportDate) {
+      console.log(`Already sent for ${maskEmail(user.email)} on ${reportDate}; skipping.`)
+      skipped += 1
+      continue
+    }
     try {
       const report = makeReport(workspace.data, user, reportDate)
       await sendReport(report)
+      if (!DRY_RUN) {
+        await markReportSent(user, reportDate)
+        await wait(250)
+      }
       sent += 1
-      if (!DRY_RUN) await wait(250)
     } catch (error) {
       failed += 1
       console.error(`Failed for ${maskEmail(user.email)}: ${error instanceof Error ? error.message : error}`)

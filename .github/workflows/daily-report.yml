@@ -32,3 +32,4 @@ jobs:
           ORDUE_FROM_EMAIL: ${{ secrets.ORDUE_FROM_EMAIL }}
           ORDUE_APP_URL: https://whpoonad-cell.github.io/ordue/
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run || 'false' }}
+          FORCE_SEND: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'false' && 'true' || 'false' }}
