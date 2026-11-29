@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import type { User } from '@supabase/supabase-js'
 import { Icon, OrdueMark } from './Icons'
 import { dailyQuote } from '../lib/dailyQuotes'
+import { cloudErrorMessage, cloudSignIn, cloudSignUp } from '../services/cloud'
 import {
   getAccount,
   loginAccount,
@@ -12,15 +14,19 @@ type Mode = 'login' | 'register'
 
 export function AuthScreen({
   onAuthenticated,
+  onCloudAuthenticated,
+  cloud = false,
   suggestedName = '',
   suggestedEmail = '',
 }: {
-  onAuthenticated: (account: LocalAccount) => void
+  onAuthenticated?: (account: LocalAccount) => void
+  onCloudAuthenticated?: (user: User) => void
+  cloud?: boolean
   suggestedName?: string
   suggestedEmail?: string
 }) {
-  const existing = getAccount()
-  const [mode, setMode] = useState<Mode>(existing ? 'login' : 'register')
+  const existing = cloud ? null : getAccount()
+  const [mode, setMode] = useState<Mode>('register')
   const [name, setName] = useState(suggestedName)
   const [email, setEmail] = useState(existing?.email ?? suggestedEmail)
   const [password, setPassword] = useState('')
@@ -58,13 +64,21 @@ export function AuthScreen({
     }
     setBusy(true)
     try {
+      if (cloud) {
+        const user =
+          mode === 'register'
+            ? await cloudSignUp(name, email, password)
+            : await cloudSignIn(email, password)
+        onCloudAuthenticated?.(user)
+        return
+      }
       const account =
         mode === 'register'
           ? await registerAccount({ name, email, password })
           : await loginAccount({ email, password })
-      onAuthenticated(account)
+      onAuthenticated?.(account)
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : '無法完成登入，請再試一次。')
+      setError(cloud ? cloudErrorMessage(reason) : reason instanceof Error ? reason.message : '無法完成登入，請再試一次。')
     } finally {
       setBusy(false)
     }
@@ -93,6 +107,7 @@ export function AuthScreen({
           <div className="auth-brand">
             <OrdueMark size={24} color="var(--accent)" />
             <span>ORDUE</span>
+            {cloud && <em className="auth-cloud-badge"><Icon name="sync" size={11} /> 跨裝置同步</em>}
           </div>
           <div className="auth-tabs">
             <button type="button" className={mode === 'login' ? 'is-active' : ''} onClick={() => { setMode('login'); setError('') }}>登入</button>
@@ -101,9 +116,13 @@ export function AuthScreen({
           <span className="eyebrow">{mode === 'login' ? 'WELCOME BACK' : 'CREATE YOUR ACCOUNT'}</span>
           <h2>{mode === 'login' ? '歡迎回來。' : '開始你的專注節奏。'}</h2>
           <p className="auth-lead">
-            {mode === 'login'
-              ? '登入後繼續今天的工作。'
-              : '第一次使用需要建立帳號，之後回到這裡就能繼續。'}
+            {cloud
+              ? mode === 'login'
+                ? '登入後會自動載入你在其他裝置的工作區。'
+                : '建立帳號後，任務、活動與專注紀錄會同步到其他裝置。'
+              : mode === 'login'
+                ? '登入後繼續今天的工作。'
+                : '第一次使用需要建立帳號，之後回到這裡就能繼續。'}
           </p>
 
           <div className="auth-form">

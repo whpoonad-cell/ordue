@@ -10,3 +10,5 @@ qa-*.png
 
 tools/bin/
 ordue-static-dist.zip
+.env.local
+.tmpbuild/

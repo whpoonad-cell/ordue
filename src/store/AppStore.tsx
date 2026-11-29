@@ -81,6 +81,7 @@ interface AppContextValue {
   data: AppData
   todayKey: string
   currentUser: Member
+  replaceData: (next: AppData) => void
   drawerTaskId: string | null
   notificationOpen: boolean
   mobileNavOpen: boolean
@@ -238,6 +239,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const dismissToast = useCallback(() => setToast(null), [])
   const openGuide = useCallback(() => setGuideOpen(true), [])
   const closeGuide = useCallback(() => setGuideOpen(false), [])
+  const replaceData = useCallback((next: AppData) => setData(next), [])
   const completeTour = useCallback(() => {
     setData((prev) => ({ ...prev, tourCompleted: true }))
     setGuideOpen(false)
@@ -1057,6 +1059,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       data,
       todayKey,
       currentUser,
+      replaceData,
       drawerTaskId,
       notificationOpen,
       mobileNavOpen,
@@ -1117,6 +1120,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       data,
       todayKey,
       currentUser,
+      replaceData,
       drawerTaskId,
       notificationOpen,
       mobileNavOpen,

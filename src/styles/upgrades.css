@@ -1187,9 +1187,74 @@
   }
 }
 
-/* Auth screen */
-.auth-screen {
+/* Cloud hydration */
+.cloud-splash {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(196, 92, 38, 0.08), transparent 34%),
+    var(--bg);
+  padding: 24px;
+  text-align: center;
+}
+
+.cloud-splash-mark {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 8px;
+}
+
+.cloud-splash h1 {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+.cloud-splash p {
+  max-width: 360px;
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.cloud-splash-dots {
+  display: flex;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.cloud-splash-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.35;
+  animation: cloudPulse 1.2s ease-in-out infinite;
+}
+
+.cloud-splash-dots i:nth-child(2) { animation-delay: 0.16s; }
+.cloud-splash-dots i:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes cloudPulse {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 0.9; transform: translateY(-2px); }
+}
+
+/* Auth screen */
+.auth-screen {  min-height: 100vh;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
   background: var(--surface);
@@ -1309,6 +1374,22 @@
   font-size: 17px;
   letter-spacing: 0.12em;
   margin-bottom: 35px;
+}
+
+.auth-cloud-badge {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 7px;
+  letter-spacing: 0;
+  color: var(--success);
+  background: var(--success-soft);
+  border-radius: 3px;
+  padding: 3px 6px;
+  white-space: nowrap;
 }
 
 .auth-tabs {

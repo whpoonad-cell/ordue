@@ -10,7 +10,16 @@
 - 每次 push 到 `main`，GitHub Actions 會自動建置並部署。
 - 部署工作流程：`.github/workflows/deploy.yml`
 
-目前是 **local-first 前端版本**：資料儲存在瀏覽器 `localStorage`，可直接部署為靜態網站。跨裝置同步、23:59 自動寄信與關閉瀏覽器後推送，需要連接雲端服務（見 `docs/CLOUD_SETUP.md`）。
+目前使用 **Supabase 雲端登入與跨裝置同步**，同時保留本機快取。資料會先寫入瀏覽器，再自動同步到 Supabase；換裝置登入同一個帳號即可取回工作區。23:59 自動寄信與關閉瀏覽器後的背景推送仍需要額外服務。
+
+## 帳號與跨裝置同步
+
+- 第一次進入時建立 Supabase 帳號（名字、Email、密碼）。
+- 登入後，任務、活動、專注紀錄、設定與獎勵卡會同步到雲端。
+- 在另一部手機或電腦以同一組 Email／密碼登入，會自動下載最新工作區。
+- 同一個瀏覽器開啟時，本機變更會在約 1 秒內同步；其他裝置重新聚焦或每 15 秒會拉取最新資料。
+- 目前採 last-write-wins；若兩部裝置同時離線編輯，最後同步的版本會覆蓋其他版本。
+- 首次在同一個瀏覽器註冊時，現有本機工作區會自動上傳到新帳號。
 
 ## 功能
 
@@ -118,19 +127,24 @@ GitHub Actions 會自動執行：
 
 `vite.config.ts` 使用 `VITE_BASE_PATH` 支援 repository 子路徑；`BrowserRouter` 會自動使用相同的 basename。若部署在靜態主機，`/api/holidays` 不會存在，系統會自動使用 CORS 代理與內建備援。
 
-## Cloud / 跨裝置（尚未啟用）
+## Cloud / 跨裝置
 
-需要以下外部設定才能完成：
+已啟用：
 
-1. **Supabase**：帳號登入、跨裝置同步、雲端排程。
-2. **Resend 或 SMTP**：每日 23:59 將工作彙報寄到使用者 Email。
-3. **VAPID / Web Push Function**：瀏覽器完全關閉時仍能收到裝置推播。
-4. **穩定 HTTPS 網域**：Web Push 與登入的必要條件。
+- **Supabase Auth**：Email + 密碼登入、跨裝置工作區同步、Row Level Security。
+- 工作區資料表：`public.ordue_workspaces`，每位使用者一列，`data jsonb` 儲存完整工作區。
+- 登入後自動拉取雲端資料；本機變更 debounce 後上傳，其他裝置聚焦時與每 15 秒輪詢更新。
+- GitHub Actions secrets：`VITE_SUPABASE_URL`、`VITE_SUPABASE_ANON_KEY`。
 
-詳細架構、需要的環境變數與下一步請見 [docs/CLOUD_SETUP.md](docs/CLOUD_SETUP.md)。
+仍需外部服務：
+
+1. **Resend 或 SMTP**：每日 23:59 將工作彙報寄到使用者 Email。
+2. **VAPID / Web Push Function**：瀏覽器完全關閉時仍能收到裝置推播。
+
+詳細資料庫、Edge Function 與 Web Push 設定見 [docs/CLOUD_SETUP.md](docs/CLOUD_SETUP.md)。
 
 ## 目前限制
 
-- 資料只存在目前瀏覽器；不同裝置／瀏覽器不會同步。
+- 跨裝置同步已可用，但採 last-write-wins，沒有衝突合併。
 - 裝置通知需要使用者允許；網站完全關閉後不會有背景推送。
 - 23:59 寄信排程尚未接上郵件服務；目前提供 mailto 立即寄出。

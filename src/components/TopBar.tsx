@@ -5,6 +5,7 @@ import { Avatar } from './ui'
 import { useApp } from '../store/AppStore'
 import { relativeTime } from '../lib/date'
 import { logoutAccount } from '../services/localAuth'
+import { cloudSignOut, isCloudEnabled } from '../services/cloud'
 import type { NotificationGroup } from '../store/types'
 
 function useOutsideClose(onClose: () => void) {
@@ -149,7 +150,14 @@ export function TopBar() {
                 <Icon name="user" size={15} /> 帳號與工作區
               </button>
               <div className="popover-sep" />
-              <button type="button" className="popover-link" onClick={() => { logoutAccount(); window.location.reload() }}>
+              <button type="button" className="popover-link" onClick={async () => {
+                if (isCloudEnabled()) {
+                  await cloudSignOut()
+                  localStorage.removeItem('ordue-workspace-v3')
+                }
+                logoutAccount()
+                window.location.reload()
+              }}>
                 <Icon name="logout" size={15} /> 登出
               </button>
             </div>
