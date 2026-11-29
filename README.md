@@ -137,11 +137,11 @@ GitHub Actions 會自動執行：
 - 使用 Resend 寄信。
 - 需要的 GitHub secrets：
   - `SUPABASE_SERVICE_ROLE_KEY`（已設定）
-  - `RESEND_API_KEY`
+  - `RESEND_API_KEY`（已設定）
   - `ORDUE_FROM_EMAIL`（可選，預設 `ORDUE <onboarding@resend.dev>`）
-- 可從 Actions →「Send ORDUE daily reports」→ Run workflow 手動乾跑。
+- 可從 Actions →「Send ORDUE daily reports」→ Run workflow 手動乾跑或立即寄送。
 
-目前尚未設定 Resend API Key，因此排程會安全跳過寄信；設定後即可正式寄出。
+已於 2026-11-29 完成實際寄送測試；Resend 預設使用 `onboarding@resend.dev` 寄件人。若之後要寄給多位使用者或使用自己的網域，需在 Resend 驗證寄件網域並設定 `ORDUE_FROM_EMAIL`。
 
 ### Resend 設定
 
@@ -162,7 +162,7 @@ GitHub Actions 會自動執行：
 
 仍需外部服務：
 
-1. **Resend**：啟用 23:59 自動寄信所需的 API Key。
+1. **自訂寄件網域**（可選）：目前使用 Resend 測試寄件人，只能寄給 Resend 帳號本人的 Email；要寄給其他使用者需驗證網域。
 2. **VAPID / Web Push Function**：瀏覽器完全關閉時仍能收到裝置推播。
 
 詳細資料庫、Edge Function 與 Web Push 設定見 [docs/CLOUD_SETUP.md](docs/CLOUD_SETUP.md)。
@@ -171,4 +171,4 @@ GitHub Actions 會自動執行：
 
 - 跨裝置同步已可用，但採 last-write-wins，沒有衝突合併。
 - 裝置通知需要使用者允許；網站完全關閉後不會有背景推送。
-- 23:59 彙報排程已完成；設定 Resend API Key 後才會開始寄送。
+- 23:59 彙報已啟用；測試寄件人目前只能寄給 Resend 帳號本人的 Email。

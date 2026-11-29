@@ -152,8 +152,11 @@ export function ReportsPage() {
         <aside className="report-aside">
           <section className="report-delivery-card">
             <span className="eyebrow">DAILY DELIVERY</span>
-            <h3>每日 23:59 工作彙報</h3>
-            <p>彙報會寄到你在建立帳號時留下的 Email；目前可先用郵件開啟寄出。</p>
+            <div className="report-delivery-title-row">
+              <h3>每日 23:59 自動寄送</h3>
+              <span className="report-scheduled-pill"><span className="sync-dot" /> 已排程</span>
+            </div>
+            <p>彙報會寄到你在建立帳號時留下的 Email；每個帳號每天只寄一次。</p>
             <div className="report-email-box">
               <Icon name="bell" size={15} />
               <span>{currentUser.email || '尚未設定 Email'}</span>
@@ -161,6 +164,9 @@ export function ReportsPage() {
             <a className="btn btn-primary btn-block" href={mailto}>
               <Icon name="arrow-up-right" size={15} /> 立即以郵件開啟
             </a>
+            <small className="report-delivery-note">
+              由 GitHub Actions 於香港時間 23:59 自動整理並寄出。
+            </small>
           </section>
           <section className="report-summary-card">
             <span className="eyebrow">WHAT'S INCLUDED</span>
