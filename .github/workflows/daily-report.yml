@@ -1,0 +1,34 @@
+name: Send ORDUE daily reports
+
+on:
+  schedule:
+    # 23:40 Hong Kong (15:40 UTC). The script waits until exactly 23:59 HKT.
+    - cron: '40 15 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build reports without sending email
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send daily reports
+        run: node scripts/send-daily-reports.mjs
+        env:
+          SUPABASE_URL: https://abdhlnsrxcjxirrkxuxr.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ORDUE_FROM_EMAIL: ${{ secrets.ORDUE_FROM_EMAIL }}
+          ORDUE_APP_URL: https://whpoonad-cell.github.io/ordue/
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run || 'false' }}

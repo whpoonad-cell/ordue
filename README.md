@@ -127,6 +127,30 @@ GitHub Actions 會自動執行：
 
 `vite.config.ts` 使用 `VITE_BASE_PATH` 支援 repository 子路徑；`BrowserRouter` 會自動使用相同的 basename。若部署在靜態主機，`/api/holidays` 不會存在，系統會自動使用 CORS 代理與內建備援。
 
+## 每日 23:59 自動工作彙報
+
+排程已建立在 GitHub Actions：
+
+- 每天香港時間 23:40 啟動 workflow，腳本等到 23:59 才讀取雲端資料並寄出。
+- 收件人為該工作區擁有者的登入 Email。
+- 彙報內容包含：今日完成、今天截止、逾期任務、今日活動與有效專注分鐘。
+- 使用 Resend 寄信。
+- 需要的 GitHub secrets：
+  - `SUPABASE_SERVICE_ROLE_KEY`（已設定）
+  - `RESEND_API_KEY`
+  - `ORDUE_FROM_EMAIL`（可選，預設 `ORDUE <onboarding@resend.dev>`）
+- 可從 Actions →「Send ORDUE daily reports」→ Run workflow 手動乾跑。
+
+目前尚未設定 Resend API Key，因此排程會安全跳過寄信；設定後即可正式寄出。
+
+### Resend 設定
+
+1. 使用你註冊 ORDUE 的 Email 建立 Resend 帳號。
+2. 驗證 Email。
+3. 建立 API Key（Sending access）。
+4. 把 API Key 加入 GitHub repository secret：`RESEND_API_KEY`。
+5. 若只有自己的收件 Email，可直接使用 `onboarding@resend.dev` 作為寄件人；若要多位使用者或自己的網域，需在 Resend 驗證寄件網域並設定 `ORDUE_FROM_EMAIL`。
+
 ## Cloud / 跨裝置
 
 已啟用：
@@ -138,7 +162,7 @@ GitHub Actions 會自動執行：
 
 仍需外部服務：
 
-1. **Resend 或 SMTP**：每日 23:59 將工作彙報寄到使用者 Email。
+1. **Resend**：啟用 23:59 自動寄信所需的 API Key。
 2. **VAPID / Web Push Function**：瀏覽器完全關閉時仍能收到裝置推播。
 
 詳細資料庫、Edge Function 與 Web Push 設定見 [docs/CLOUD_SETUP.md](docs/CLOUD_SETUP.md)。
@@ -147,4 +171,4 @@ GitHub Actions 會自動執行：
 
 - 跨裝置同步已可用，但採 last-write-wins，沒有衝突合併。
 - 裝置通知需要使用者允許；網站完全關閉後不會有背景推送。
-- 23:59 寄信排程尚未接上郵件服務；目前提供 mailto 立即寄出。
+- 23:59 彙報排程已完成；設定 Resend API Key 後才會開始寄送。
